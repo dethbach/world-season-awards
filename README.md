@@ -18,6 +18,7 @@ Season awards for the Master League of **SP Football Life 2027**, from real resu
 
 
 ## What you get
+- **Inside the game:** no Alt+Tab and no extra program, it opens with Ctrl+F7 or L3 + R3
 - **World Player of the Season:** 30 nominees, then a ceremony with an envelope
 - **Seven more awards:** Golden Boot, Top Assists, Best Young Player, Goalkeeper, Defender, Midfielder and Defensive Midfielder
 - **Team of the Matchday** of your league
