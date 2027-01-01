@@ -38,8 +38,10 @@ It only **reads** the game. Your save and your players are never changed.
 
 More about seasons, points and questions: [docs/README_player.txt](docs/README_player.txt)
 
-## Build the window yourself
-`SeasonAwards.lua` needs no building. The window is one C++ file:
+## For developers
+Players don't need this: the download already contains everything.
+
+`SeasonAwards.lua` is plain text and needs no building. The window (`seasonawards_ui.dll`) is made from `src/seasonawards_ui.cpp`. With Python and Bash (on Windows, for example Git Bash):
 ```
 pip install ziglang
 bash src/build.sh
