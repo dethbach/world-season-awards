@@ -27,14 +27,19 @@ Season awards for the Master League of **SP Football Life 2027**, from real resu
 
 It only **reads** the game. Your save and your players are never changed.
 
+**Tested with:** SP Football Life 2027, version 27.1.2, and Sider 7.3.3
+
 ## Install
-1. Download the zip from [Releases](../../releases) and close the game.
-2. Copy the folder `SiderAddons` into your `SP Football Life 2027` folder.
-3. Add this line to `SiderAddons\sider.ini`, **above** the line with `common\stadiums.lua`:
+1. Make a copy of `SiderAddons\sider.ini`, just in case.
+2. Download the zip from [Releases](../../releases) and close the game.
+3. Copy the folder `SiderAddons` into your `SP Football Life 2027` folder.
+4. Add this line to `SiderAddons\sider.ini`, **above** the line with `common\stadiums.lua`:
    ```
    lua.module = "SeasonAwards.lua"
    ```
-4. Load a Master League and press **Ctrl+F7**, or **L3 + R3** on a controller.
+5. Load a Master League and press **Ctrl+F7**, or **L3 + R3** on a controller.
+
+**Remove:** delete that line from `sider.ini`, or put your copy back. Your career continues as before.
 
 More about seasons, points and questions: [docs/README_player.txt](docs/README_player.txt)
 
