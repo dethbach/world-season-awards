@@ -4,11 +4,18 @@
 
 Season awards for the Master League of **SP Football Life 2027**, from real results in every league of the world. By **dethbach**. Free and open source.
 
-<!-- Screenshots: put the pictures into docs/ and remove these comment marks
+
 ![The winner](docs/winner.png)
-![Home](docs/home.png)
-![My Club](docs/myclub.png)
--->
+
+| | |
+|---|---|
+| **Home** <br> ![Home](docs/home.png) | **Awards race** <br> ![Awards race](docs/awards_race.png) |
+| **My Club** <br> ![My Club](docs/my_club.png) | **Race to the nominees** <br> ![Race to the nominees](docs/nominee_race.png) |
+| **The nominees are out** <br> ![Nominees pop-up](docs/pop_up_nominees.png) | **The 30 nominees** <br> ![The 30 nominees](docs/nominees.png) |
+| **The envelope** <br> ![Closed envelope](docs/winner_envelope_close.png) | **Opening it** <br> ![Open envelope](docs/winner_envelope_open.png) |
+
+
+
 
 ## What you get
 - **World Player of the Season:** 30 nominees, then a ceremony with an envelope
