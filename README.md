@@ -40,6 +40,8 @@ It only **reads** the game. Your save and your players are never changed.
    ```
 5. Load a Master League and press **Ctrl+F7**, or **L3 + R3** on a controller.
 
+**Update:** close the game and copy the new files over the old ones. Keep the folder `seasonawards`, your awards history is in it.
+
 **Remove:** delete that line from `sider.ini`, or put your copy back. Your career continues as before.
 
 More about seasons, points and questions: [docs/README_player.txt](docs/README_player.txt)

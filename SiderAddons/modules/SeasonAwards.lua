@@ -1,4 +1,4 @@
--- SeasonAwards.lua v1.3.1 - World Season Awards: World Player of the Season, Golden Boot, Top Assists, Best Young Player, Best Goalkeeper, Best Defender, Best Midfielder, Best Defensive Midfielder (READ-ONLY in the game)
+-- SeasonAwards.lua v1.3.2 - World Season Awards: World Player of the Season, Golden Boot, Top Assists, Best Young Player, Best Goalkeeper, Best Defender, Best Midfielder, Best Defensive Midfielder (READ-ONLY in the game)
 -- Reads the live player table (names, ages), the club table and the Master League match table from memory.
 -- Nothing in the game is changed. Log: SiderAddons\seasonawards.txt
 -- Results are kept in SiderAddons\modules\seasonawards\timeline_<number>.txt, one file per season and timeline.
@@ -10,7 +10,7 @@
 -- Pop-up messages in the middle of the screen: when the nominees are out, and when the ceremony is ready.
 -- By dethbach. MIT License.
 -- Backup: the classic sider overlay page still works (2 / 3 / 4 = pages, F9 = refresh).
-local m = { version = "1.3.1" }
+local m = { version = "1.3.2" }
 
 local ffi = ffi or require("ffi")
 local bit = bit or require("bit")
@@ -650,17 +650,13 @@ local function matches_ok()
 end
 local function tables_ok() return T ~= nil and player_ok(T.pf) and matches_ok() and (not T.lf or live_ok(T.lf)) end
 
+m.NONE = "No career found. Load a Master League, then press F9"
 local function refresh()
     proc = proc or K.GetCurrentProcess()
     nread = nread or ffi.new("size_t[1]")
     buf = buf or ffi.new("uint8_t[?]", CH)
     local t0 = os.clock()
-    if not tables_ok() then
-        log("==== SeasonAwards " .. m.version .. "  " .. os.date("%Y-%m-%d %H:%M:%S") .. "  (full scan)")
-        local sc = search_new()
-        while not scan_step(sc, 64) do end
-        T = search_result(sc)
-        if not T then status = "Could not find the tables. Is a Master League loaded?"; log(status); return end
+    if not tables_ok() then status = m.NONE; return
     else
         local first, n = walk_matches(T.mf)
         if first ~= T.mf then MCACHE = {} end                   -- other row numbers
@@ -2264,7 +2260,7 @@ function m.context_reset(ctx)
     log(os.date("%H:%M:%S") .. " career closed")
     T, DATA, AW, CUR, SCAN, HUB_AT, LAST_SIG = nil, nil, nil, nil, nil, nil, nil
     RETRY_AT, MCACHE, ENTRIES = 0, {}, {}
-    MY_TEAM, USER_CLUB = nil, nil
+    MY_TEAM, USER_CLUB, m.hub_failed = nil, nil, nil
     status = "Load a Master League first"
     if UI then push_model() end
 end
@@ -2281,7 +2277,8 @@ local function hub_work()
     if tables_ok() then
         if moved or table_sig() ~= LAST_SIG then update_all(moved and "menu, your club" or "menu, new results") end
         show_messages()
-    elseif os.clock() >= RETRY_AT then
+    elseif os.clock() >= RETRY_AT or not m.hub_failed then
+        m.hub_failed = true                                     -- until it is found
         start_search()
     end
 end
@@ -2354,10 +2351,29 @@ local function ranking_text()
     return table.concat(L, "\n")
 end
 
+-- This page is drawn by the game's own frames: a whole search in here would freeze the game. It only starts one, once per visit,
+-- and it goes on piece by piece: in display_frame, or here when there is no window dll
+function m.page_search(ctx)
+    if SCAN then return end
+    if UI then start_search(); return end
+    log("==== SeasonAwards " .. m.version .. "  " .. os.date("%Y-%m-%d %H:%M:%S") .. "  (overlay page only)")
+    SCAN = search_new()
+    SCAN.t0 = os.clock()
+end
 function m.overlay_on(ctx)
-    local now = os.time()
-    if now - last_draw >= 2 and not SCAN then do_refresh() end
-    last_draw = now
+    if os.time() - last_draw >= 2 and not SCAN then
+        if tables_ok() then do_refresh()
+        elseif os.clock() >= RETRY_AT then m.page_search(ctx)
+        else status = m.NONE end
+    elseif SCAN and not UI and scan_step(SCAN, 6) then
+        T = search_result(SCAN)
+        SCAN = nil
+        if not T then RETRY_AT = os.clock() + 60 end
+        do_refresh()
+    end
+    last_draw = os.time()                                        -- after the work, not before it
+    if SCAN then status = string.format("Reading your career...  %d%%", SCAN.total > 0 and math.floor(100 * SCAN.done / SCAN.total) or 0)
+    elseif not DATA and status:find("^Reading") then status = m.NONE end
     local head = "World Season Awards " .. m.version .. "   [2] Golden Boot   [3] Top Assists   [4] Best Young   [F9] refresh" ..
         (UI and "   |   Ctrl+F7 = window" or "") .. "\n"
     if not DATA then return head .. status end
@@ -2367,7 +2383,8 @@ function m.overlay_on(ctx)
 end
 
 function m.key_down(ctx, vkey)
-    if vkey == 0x78 then if not SCAN then do_refresh() end          -- F9
+    if vkey == 0x78 then                                        -- F9
+        if not SCAN and proc then if tables_ok() then do_refresh() else m.page_search(ctx) end end
     elseif vkey == 0x32 then page = 1          -- 2 = Golden Boot
     elseif vkey == 0x33 then page = 2          -- 3 = Top Assists
     elseif vkey == 0x34 then page = 3          -- 4 = Best Young Player

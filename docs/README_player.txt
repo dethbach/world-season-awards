@@ -1,4 +1,4 @@
-WORLD SEASON AWARDS 1.3.1
+WORLD SEASON AWARDS 1.3.2
 for SP Football Life 2027 - by dethbach - free and open source
 
 The awards your Master League never had. Real results, from every league in the world:
@@ -10,7 +10,7 @@ It only reads the game. Your save and your players are never changed.
 
 
 INSTALL
-1. Close the game.
+1. Close the game. Make a copy of SiderAddons\sider.ini, just in case.
 2. Copy the folder "SiderAddons" from this zip into your "SP Football Life 2027" folder.
    It only adds new files.
 3. Open SiderAddons\sider.ini with Notepad and add this line ABOVE the line with common\stadiums.lua:
@@ -20,8 +20,13 @@ INSTALL
 4. Start the game with Sider, as always, and load a Master League.
    The first time after loading it reads your career for about 10 to 25 seconds.
 
-UPDATE: copy the new files over the old ones. Your history stays.
+UPDATE: close the game and copy the new files over the old ones. sider.ini stays as it is.
+Do not delete the folder "seasonawards": the history of your awards is in it.
 REMOVE: take the line out of sider.ini, and delete SeasonAwards.lua and the folder seasonawards.
+
+
+NEW IN 1.3.2
+The game no longer freezes when our page in the Sider overlay is opened before a career is loaded.
 
 
 CONTROLS
